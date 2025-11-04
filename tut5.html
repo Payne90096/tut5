@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Smiley Face</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        
+        canvas {
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="smileyCanvas" width="400" height="300"></canvas>
+
+    <script>
+        // Get the canvas element and its context
+        const canvas = document.getElementById('smileyCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Draw the smiley face
+        function drawSmiley() {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = 80;
+            
+            // Draw the face (yellow circle)
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFD700';
+            ctx.fill();
+            ctx.strokeStyle = '#D4AF37';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            // Draw the eyes (black dots)
+            const eyeRadius = 6;
+            const eyeOffsetX = 25;
+            const eyeOffsetY = 15;
+            
+            // Left eye
+            ctx.beginPath();
+            ctx.arc(centerX - eyeOffsetX, centerY - eyeOffsetY, eyeRadius, 0, Math.PI * 2);
+            ctx.fillStyle = '#000';
+            ctx.fill();
+            
+            // Right eye
+            ctx.beginPath();
+            ctx.arc(centerX + eyeOffsetX, centerY - eyeOffsetY, eyeRadius, 0, Math.PI * 2);
+            ctx.fillStyle = '#000';
+            ctx.fill();
+            
+            // Draw the nose (vertical line)
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY - 5);
+            ctx.lineTo(centerX, centerY + 15);
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            
+            // Draw the smile
+            ctx.beginPath();
+            ctx.arc(centerX, centerY + 10, 50, 0.2 * Math.PI, 0.8 * Math.PI);
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+        }
+        
+        // Draw the text on canvas
+        function drawText() {
+            const text = "The Canvas brought me to life!";
+            
+            ctx.font = 'bold 18px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#000';
+            ctx.fillText(text, canvas.width / 2, canvas.height - 30);
+        }
+        
+        // Draw background
+        function drawBackground() {
+            ctx.fillStyle = '#9ACD32';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        
+        // Main drawing function
+        function draw() {
+            drawBackground();
+            drawSmiley();
+            drawText();
+        }
+        
+        // Initialize the drawing
+        draw();
+    </script>
+</body>
+</html>
